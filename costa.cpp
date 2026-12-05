@@ -121,8 +121,7 @@ static void initPad() {
     SifLoadModule("rom0:PADMAN", 0, NULL);
     padInit(0);
     padPortOpen(0, 0, padBuf);
-    while (padGetState(0, 0) != PAD_STATE_STABLE &&
-           padGetState(0, 0) != PAD_STATE_FINDCTRL) { }
+    while (padGetState(0, 0) != PAD_STATE_STABLE) { }
 }
 
 static u64 color(int r, int g, int b) { return GS_SETREG_RGBAQ(r, g, b, 0x80, 0x00); }
@@ -137,7 +136,7 @@ static void toScreen(float wx, float wz, const Car& car, float& sx, float& sy) {
 
 int main() {
     GSGLOBAL* gs = gsKit_init_global();
-    dmaKit_init(D_CTRL_RELE_OFF, D_CTRL_MFD_OFF, D_CTRL_STD_OFF, D_CTRL_RCYC_OFF, D_CTRL_ENABLE_ON);
+    dmaKit_init(D_CTRL_RELE_OFF, D_CTRL_MFD_OFF, D_CTRL_STD_OFF, D_CTRL_RCYC_128, D_CTRL_RELE_ON);
     dmaKit_chan_init(DMA_CHANNEL_GIF);
     gsKit_init_screen(gs);
     gsKit_mode_switch(gs, GS_ONESHOT);
